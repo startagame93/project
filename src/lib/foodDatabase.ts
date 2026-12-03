@@ -5,6 +5,7 @@ import { PROTEIN_FOODS } from '@/lib/foodCatalogProteins';
 import { WORLD_FOODS } from '@/lib/foodCatalogWorld';
 import { PANTRY_FOODS } from '@/lib/foodCatalogPantry';
 import { FASTFOOD_BRAND_FOODS } from '@/lib/foodCatalogFastFood';
+import { READY_MEAL_FOODS } from '@/lib/foodCatalogReadyMeals';
 
 export interface FoodEntry {
   id: string;
@@ -798,7 +799,7 @@ const BASE_FOODS: FoodEntry[] = [
 
 const baseIds = new Set(BASE_FOODS.map((f) => f.id));
 const addedById = new Map<string, FoodEntry>();
-for (const f of [...EXTRA_FOODS, ...CUISINE_FOODS, ...PRODUCE_FOODS, ...PROTEIN_FOODS, ...WORLD_FOODS, ...PANTRY_FOODS, ...FASTFOOD_BRAND_FOODS]) {
+for (const f of [...EXTRA_FOODS, ...CUISINE_FOODS, ...PRODUCE_FOODS, ...PROTEIN_FOODS, ...WORLD_FOODS, ...PANTRY_FOODS, ...FASTFOOD_BRAND_FOODS, ...READY_MEAL_FOODS]) {
   if (!baseIds.has(f.id) && !addedById.has(f.id)) addedById.set(f.id, f);
 }
 export const FOOD_DATABASE: FoodEntry[] = [...BASE_FOODS, ...addedById.values()];
